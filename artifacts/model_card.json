@@ -1,0 +1,642 @@
+{
+  "model_name": "promise-date logistic_isotonic_train_oof late-delivery risk classifier",
+  "selected_model": "logistic_isotonic_train_oof",
+  "selected_family": "logistic",
+  "artifact": {
+    "file": "model.joblib",
+    "size_bytes": 353630,
+    "sha256": "b8fdbff5a4a1c7ead0f75e678874275a146f4e40da09ff9cd209388dda3623f1"
+  },
+  "selected_calibration": "isotonic",
+  "feature_count": {
+    "numeric": 46,
+    "categorical": 7,
+    "total": 53
+  },
+  "numeric_features": [
+    "slack_days",
+    "promised_total_days",
+    "approval_lag_hours_clip",
+    "handling_lag_hours_clip",
+    "purchase_to_handoff_days_clip",
+    "shipping_limit_slack_hours_clip",
+    "past_shipping_limit",
+    "approval_after_handoff",
+    "missing_approval",
+    "handoff_dow",
+    "handoff_hour",
+    "handoff_is_weekend",
+    "handoff_day_of_month",
+    "item_count",
+    "unique_product_count",
+    "unique_seller_count",
+    "is_multi_seller",
+    "unique_seller_state_count",
+    "is_multi_seller_state",
+    "unique_category_count",
+    "total_price",
+    "total_freight",
+    "freight_to_price_ratio",
+    "freight_per_item",
+    "total_weight_g",
+    "max_item_weight_g",
+    "total_volume_cm3",
+    "max_dim_cm",
+    "dim_weight_ratio",
+    "missing_product_meta_frac",
+    "payment_total_value",
+    "payment_count",
+    "max_installments",
+    "is_same_state",
+    "is_same_region",
+    "any_cross_state_item",
+    "primary_haversine_km",
+    "mean_seller_haversine_km",
+    "max_seller_haversine_km",
+    "cust_geo_missing",
+    "seller_geo_missing_frac",
+    "required_km_per_day",
+    "slack_ratio",
+    "trailing_route_share_14d",
+    "trailing_volume_surge_14d_vs_60d",
+    "trailing_dest_surge_14d_vs_60d"
+  ],
+  "categorical_features": [
+    "primary_seller_region",
+    "customer_region",
+    "route_pair",
+    "customer_state",
+    "primary_seller_state",
+    "primary_category",
+    "primary_payment_type"
+  ],
+  "decision_point": "order_delivered_carrier_date (carrier handoff)",
+  "target_definition": "1 iff delivery_calendar_date > promised_calendar_date (same-day on-time)",
+  "exclusions": [
+    "already_overdue_at_handoff (handoff_day > promised_day)",
+    "unresolved_in_transit_or_canceled",
+    "unresolved_no_handoff",
+    "immature_right_censored (promised_day > snapshot_date - 28 days)",
+    "excluded_timestamp_anomaly (delivered < carrier or carrier < purchase)",
+    "excluded_no_items"
+  ],
+  "split_metadata": {
+    "strategy": "Calendar-month chronological split with 28-day promised-date maturity purge",
+    "maturity_buffer_days": 28,
+    "train_maturity_cap": "2018-03-04",
+    "val_maturity_cap": "2018-05-04",
+    "purged_for_maturity": {
+      "train_tail_purged": 12198,
+      "val_tail_purged": 10750,
+      "total_purged": 22948
+    },
+    "train": {
+      "orders": 51197,
+      "late_orders": 2721,
+      "on_time_orders": 48476,
+      "late_rate_pct": 5.31,
+      "handoff_start": "2016-10-08",
+      "handoff_end": "2018-02-23",
+      "promised_end": "2018-03-02"
+    },
+    "val": {
+      "orders": 3005,
+      "late_orders": 242,
+      "on_time_orders": 2763,
+      "late_rate_pct": 8.05,
+      "handoff_start": "2018-04-02",
+      "handoff_end": "2018-05-03",
+      "promised_end": "2018-05-04"
+    },
+    "test": {
+      "orders": 18605,
+      "late_orders": 567,
+      "on_time_orders": 18038,
+      "late_rate_pct": 3.05,
+      "handoff_start": "2018-06-01",
+      "handoff_end": "2018-08-29",
+      "promised_end": "2018-09-19"
+    }
+  },
+  "test_metrics_selected_model": {
+    "orders": 18605,
+    "late_orders": 567,
+    "observed_rate_pct": 3.05,
+    "mean_pred_pct": 6.76,
+    "brier": 0.025825,
+    "brier_skill_score": 0.1409,
+    "average_precision": 0.3806,
+    "roc_auc": 0.8418,
+    "log_loss": 0.11528,
+    "ece": 0.03748,
+    "brier_decomposition": {
+      "reliability": 0.003198,
+      "resolution": 0.007046,
+      "uncertainty": 0.029547
+    },
+    "reliability_bins": [
+      {
+        "bin": "0-10%",
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 15450,
+        "mean_pred": 0.03297,
+        "observed_rate": 0.01249
+      },
+      {
+        "bin": "10-20%",
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 1533,
+        "mean_pred": 0.12752,
+        "observed_rate": 0.04501
+      },
+      {
+        "bin": "20-30%",
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 1137,
+        "mean_pred": 0.2376,
+        "observed_rate": 0.0774
+      },
+      {
+        "bin": "30-40%",
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 29,
+        "mean_pred": 0.375,
+        "observed_rate": 0.17241
+      },
+      {
+        "bin": "40-50%",
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 208,
+        "mean_pred": 0.41344,
+        "observed_rate": 0.24519
+      },
+      {
+        "bin": "50-60%",
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 78,
+        "mean_pred": 0.58248,
+        "observed_rate": 0.34615
+      },
+      {
+        "bin": "60-70%",
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 48,
+        "mean_pred": 0.65377,
+        "observed_rate": 0.45833
+      },
+      {
+        "bin": "70-80%",
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": "80-90%",
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 54,
+        "mean_pred": 0.84003,
+        "observed_rate": 0.85185
+      },
+      {
+        "bin": "90-100%",
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 68,
+        "mean_pred": 0.92711,
+        "observed_rate": 0.97059
+      }
+    ]
+  },
+  "test_metrics_hgbt_calibrated": {
+    "orders": 18605,
+    "late_orders": 567,
+    "observed_rate_pct": 3.05,
+    "mean_pred_pct": 7.35,
+    "brier": 0.027803,
+    "brier_skill_score": 0.0751,
+    "average_precision": 0.3396,
+    "roc_auc": 0.8353,
+    "log_loss": 0.12331,
+    "ece": 0.04302,
+    "brier_decomposition": {
+      "reliability": 0.004281,
+      "resolution": 0.006109,
+      "uncertainty": 0.029547
+    },
+    "reliability_bins": [
+      {
+        "bin": "0-10%",
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 14148,
+        "mean_pred": 0.03123,
+        "observed_rate": 0.01166
+      },
+      {
+        "bin": "10-20%",
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 3231,
+        "mean_pred": 0.13185,
+        "observed_rate": 0.04178
+      },
+      {
+        "bin": "20-30%",
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 308,
+        "mean_pred": 0.22266,
+        "observed_rate": 0.06169
+      },
+      {
+        "bin": "30-40%",
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 507,
+        "mean_pred": 0.33328,
+        "observed_rate": 0.10256
+      },
+      {
+        "bin": "40-50%",
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 127,
+        "mean_pred": 0.4488,
+        "observed_rate": 0.23622
+      },
+      {
+        "bin": "50-60%",
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 41,
+        "mean_pred": 0.5386,
+        "observed_rate": 0.29268
+      },
+      {
+        "bin": "60-70%",
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 82,
+        "mean_pred": 0.62188,
+        "observed_rate": 0.40244
+      },
+      {
+        "bin": "70-80%",
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 111,
+        "mean_pred": 0.76295,
+        "observed_rate": 0.67568
+      },
+      {
+        "bin": "80-90%",
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": "90-100%",
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 50,
+        "mean_pred": 0.94698,
+        "observed_rate": 0.92
+      }
+    ]
+  },
+  "test_metrics_hgbt_uncalibrated": {
+    "orders": 18605,
+    "late_orders": 567,
+    "observed_rate_pct": 3.05,
+    "mean_pred_pct": 7.2,
+    "brier": 0.027481,
+    "brier_skill_score": 0.0858,
+    "average_precision": 0.3574,
+    "roc_auc": 0.8358,
+    "log_loss": 0.1216,
+    "ece": 0.04168,
+    "brier_decomposition": {
+      "reliability": 0.003871,
+      "resolution": 0.006094,
+      "uncertainty": 0.029547
+    },
+    "reliability_bins": [
+      {
+        "bin": "0-10%",
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 15057,
+        "mean_pred": 0.03487,
+        "observed_rate": 0.01262
+      },
+      {
+        "bin": "10-20%",
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 2221,
+        "mean_pred": 0.1383,
+        "observed_rate": 0.04548
+      },
+      {
+        "bin": "20-30%",
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 642,
+        "mean_pred": 0.24072,
+        "observed_rate": 0.07788
+      },
+      {
+        "bin": "30-40%",
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 255,
+        "mean_pred": 0.34443,
+        "observed_rate": 0.09804
+      },
+      {
+        "bin": "40-50%",
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 124,
+        "mean_pred": 0.44526,
+        "observed_rate": 0.21774
+      },
+      {
+        "bin": "50-60%",
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 102,
+        "mean_pred": 0.54952,
+        "observed_rate": 0.34314
+      },
+      {
+        "bin": "60-70%",
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 56,
+        "mean_pred": 0.64852,
+        "observed_rate": 0.48214
+      },
+      {
+        "bin": "70-80%",
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 88,
+        "mean_pred": 0.75143,
+        "observed_rate": 0.67045
+      },
+      {
+        "bin": "80-90%",
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 46,
+        "mean_pred": 0.84625,
+        "observed_rate": 0.86957
+      },
+      {
+        "bin": "90-100%",
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 14,
+        "mean_pred": 0.92092,
+        "observed_rate": 0.92857
+      }
+    ]
+  },
+  "test_metrics_logistic_regression": {
+    "orders": 18605,
+    "late_orders": 567,
+    "observed_rate_pct": 3.05,
+    "mean_pred_pct": 6.75,
+    "brier": 0.026008,
+    "brier_skill_score": 0.1348,
+    "average_precision": 0.3988,
+    "roc_auc": 0.8417,
+    "log_loss": 0.11558,
+    "ece": 0.03794,
+    "brier_decomposition": {
+      "reliability": 0.003279,
+      "resolution": 0.006988,
+      "uncertainty": 0.029547
+    },
+    "reliability_bins": [
+      {
+        "bin": "0-10%",
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 15285,
+        "mean_pred": 0.0323,
+        "observed_rate": 0.01223
+      },
+      {
+        "bin": "10-20%",
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 2088,
+        "mean_pred": 0.13817,
+        "observed_rate": 0.04741
+      },
+      {
+        "bin": "20-30%",
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 588,
+        "mean_pred": 0.24072,
+        "observed_rate": 0.08163
+      },
+      {
+        "bin": "30-40%",
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 230,
+        "mean_pred": 0.34534,
+        "observed_rate": 0.13478
+      },
+      {
+        "bin": "40-50%",
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 154,
+        "mean_pred": 0.44789,
+        "observed_rate": 0.24026
+      },
+      {
+        "bin": "50-60%",
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 81,
+        "mean_pred": 0.54509,
+        "observed_rate": 0.34568
+      },
+      {
+        "bin": "60-70%",
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 60,
+        "mean_pred": 0.65099,
+        "observed_rate": 0.46667
+      },
+      {
+        "bin": "70-80%",
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 43,
+        "mean_pred": 0.74258,
+        "observed_rate": 0.81395
+      },
+      {
+        "bin": "80-90%",
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 42,
+        "mean_pred": 0.85467,
+        "observed_rate": 0.95238
+      },
+      {
+        "bin": "90-100%",
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 34,
+        "mean_pred": 0.96294,
+        "observed_rate": 1.0
+      }
+    ]
+  },
+  "test_metrics_slack_baseline": {
+    "orders": 18605,
+    "late_orders": 567,
+    "observed_rate_pct": 3.05,
+    "mean_pred_pct": 6.53,
+    "brier": 0.029383,
+    "brier_skill_score": 0.0226,
+    "average_precision": 0.3062,
+    "roc_auc": 0.7917,
+    "log_loss": 0.13664,
+    "ece": 0.03911,
+    "brier_decomposition": {
+      "reliability": 0.001605,
+      "resolution": 0.001606,
+      "uncertainty": 0.029547
+    },
+    "reliability_bins": [
+      {
+        "bin": "0-10%",
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 16192,
+        "mean_pred": 0.05747,
+        "observed_rate": 0.01501
+      },
+      {
+        "bin": "10-20%",
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 2413,
+        "mean_pred": 0.11766,
+        "observed_rate": 0.13427
+      },
+      {
+        "bin": "20-30%",
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": "30-40%",
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": "40-50%",
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": "50-60%",
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": "60-70%",
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": "70-80%",
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": "80-90%",
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": "90-100%",
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      }
+    ]
+  },
+  "test_bootstrap_95ci": {
+    "model_brier": {
+      "lo": 0.024221,
+      "hi": 0.027398
+    },
+    "baseline_brier": {
+      "lo": 0.0275,
+      "hi": 0.031397
+    },
+    "brier_reduction_vs_baseline": {
+      "lo": 0.002418,
+      "hi": 0.00484
+    },
+    "model_ap": {
+      "lo": 0.3382,
+      "hi": 0.4236
+    },
+    "baseline_ap": {
+      "lo": 0.272,
+      "hi": 0.3438
+    }
+  },
+  "source_sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+  "license": "CC BY-NC-SA 4.0 (Non-Commercial, Attribution, ShareAlike)",
+  "attribution": "Olist & Andr\u00e9 Sionek (2018), Brazilian E-Commerce Public Dataset by Olist (v2), Kaggle. Licensed under CC BY-NC-SA 4.0. Only compact aggregated derived evidence is distributed.",
+  "built_at_utc": "2026-12-27T04:56:20Z"
+}

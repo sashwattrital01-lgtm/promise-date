@@ -1,0 +1,796 @@
+{
+  "audit": {
+    "raw_table_rows": {
+      "orders": 99441,
+      "order_items": 112650,
+      "order_payments": 103886,
+      "customers": 99441,
+      "sellers": 3095,
+      "products": 32951,
+      "geolocation": 1000163,
+      "category_translations": 71,
+      "order_reviews_excluded": 104719
+    },
+    "orders_unique": 99441,
+    "duplicate_order_ids": 0,
+    "orders_with_items": 98666,
+    "multi_item_orders": 9803,
+    "multi_seller_orders": 1278,
+    "multi_seller_state_orders": 510,
+    "max_items_per_order": 21,
+    "max_sellers_per_order": 5,
+    "order_status_counts": {
+      "delivered": 96478,
+      "shipped": 1107,
+      "canceled": 625,
+      "unavailable": 609,
+      "invoiced": 314,
+      "processing": 301,
+      "created": 5,
+      "approved": 2
+    },
+    "snapshot_date": "2018-10-17",
+    "maturity_buffer_days": 28,
+    "maturity_cutoff_date": "2018-09-19",
+    "estimated_date_midnight_only": true,
+    "same_day_as_promised_all_delivered": 1292,
+    "same_day_as_promised_eligible": 1291,
+    "cohort_counts": {
+      "eligible_on_time": 89552,
+      "eligible_late": 6203,
+      "unresolved_no_handoff": 1783,
+      "unresolved_in_transit_or_canceled": 1183,
+      "already_overdue_at_handoff": 329,
+      "immature_right_censored": 203,
+      "excluded_timestamp_anomaly": 188
+    },
+    "anomalies": {
+      "delivered_before_carrier": 23,
+      "carrier_before_purchase": 166,
+      "approval_after_handoff_flagged": 1359,
+      "missing_approval_flagged": 160,
+      "missing_customer_geo_zip_fallback": 279,
+      "missing_seller_geo_zip_fallback_orders": 220
+    },
+    "eligible_summary": {
+      "orders": 95755,
+      "late_orders": 6203,
+      "on_time_orders": 89552,
+      "late_rate": 0.06478,
+      "min_handoff_date": "2016-10-08",
+      "max_handoff_date": "2018-08-29",
+      "min_promised_date": "2016-10-27",
+      "max_promised_date": "2018-09-19"
+    },
+    "already_overdue_summary": {
+      "orders": 329,
+      "late_orders": 329,
+      "late_rate": 1.0
+    },
+    "region_labels": {
+      "N": "North",
+      "NE": "Northeast",
+      "CW": "Center-West",
+      "SE": "Southeast",
+      "S": "South",
+      "UNK": "Unknown"
+    }
+  },
+  "target_definition_check": {
+    "rule": "Late iff delivery_calendar_date > promised_calendar_date (same-day any time is on-time).",
+    "estimated_timestamp_always_midnight": true,
+    "calendar_day_late_count": 6203,
+    "calendar_day_late_rate_pct": 6.48,
+    "same_day_orders_correctly_on_time": 1291,
+    "naive_timestamp_late_count": 7494,
+    "naive_timestamp_late_rate_pct": 7.83,
+    "naive_overcount_pct_of_true_late": 20.81
+  },
+  "monthly_trend": [
+    {
+      "month": "2016-10",
+      "orders": 237,
+      "late_orders": 0,
+      "late_rate_pct": 0.0,
+      "median_slack_days": 47.0,
+      "median_transit_days": 3.0,
+      "median_distance_km": 446.1
+    },
+    {
+      "month": "2016-11",
+      "orders": 28,
+      "late_orders": 1,
+      "late_rate_pct": 3.57,
+      "median_slack_days": 20.5,
+      "median_transit_days": 7.0,
+      "median_distance_km": 394.7
+    },
+    {
+      "month": "2016-12",
+      "orders": 1,
+      "late_orders": 0,
+      "late_rate_pct": 0.0,
+      "median_slack_days": 23.0,
+      "median_transit_days": 1.0,
+      "median_distance_km": 10.4
+    },
+    {
+      "month": "2017-01",
+      "orders": 601,
+      "late_orders": 13,
+      "late_rate_pct": 2.16,
+      "median_slack_days": 37.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 442.6
+    },
+    {
+      "month": "2017-02",
+      "orders": 1495,
+      "late_orders": 25,
+      "late_rate_pct": 1.67,
+      "median_slack_days": 29.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 467.7
+    },
+    {
+      "month": "2017-03",
+      "orders": 2650,
+      "late_orders": 112,
+      "late_rate_pct": 4.23,
+      "median_slack_days": 21.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 464.5
+    },
+    {
+      "month": "2017-04",
+      "orders": 2095,
+      "late_orders": 136,
+      "late_rate_pct": 6.49,
+      "median_slack_days": 23.0,
+      "median_transit_days": 9.0,
+      "median_distance_km": 477.2
+    },
+    {
+      "month": "2017-05",
+      "orders": 3649,
+      "late_orders": 116,
+      "late_rate_pct": 3.18,
+      "median_slack_days": 21.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 463.4
+    },
+    {
+      "month": "2017-06",
+      "orders": 3201,
+      "late_orders": 85,
+      "late_rate_pct": 2.66,
+      "median_slack_days": 21.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 437.8
+    },
+    {
+      "month": "2017-07",
+      "orders": 3646,
+      "late_orders": 105,
+      "late_rate_pct": 2.88,
+      "median_slack_days": 21.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 441.7
+    },
+    {
+      "month": "2017-08",
+      "orders": 4277,
+      "late_orders": 112,
+      "late_rate_pct": 2.62,
+      "median_slack_days": 21.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 464.9
+    },
+    {
+      "month": "2017-09",
+      "orders": 4089,
+      "late_orders": 179,
+      "late_rate_pct": 4.38,
+      "median_slack_days": 20.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 476.1
+    },
+    {
+      "month": "2017-10",
+      "orders": 4436,
+      "late_orders": 142,
+      "late_rate_pct": 3.2,
+      "median_slack_days": 21.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 475.6
+    },
+    {
+      "month": "2017-11",
+      "orders": 6553,
+      "late_orders": 622,
+      "late_rate_pct": 9.49,
+      "median_slack_days": 20.0,
+      "median_transit_days": 8.0,
+      "median_distance_km": 450.2
+    },
+    {
+      "month": "2017-12",
+      "orders": 6000,
+      "late_orders": 622,
+      "late_rate_pct": 10.37,
+      "median_slack_days": 24.0,
+      "median_transit_days": 10.0,
+      "median_distance_km": 434.2
+    },
+    {
+      "month": "2018-01",
+      "orders": 6926,
+      "late_orders": 357,
+      "late_rate_pct": 5.15,
+      "median_slack_days": 23.0,
+      "median_transit_days": 8.0,
+      "median_distance_km": 431.8
+    },
+    {
+      "month": "2018-02",
+      "orders": 6485,
+      "late_orders": 769,
+      "late_rate_pct": 11.86,
+      "median_slack_days": 22.0,
+      "median_transit_days": 11.0,
+      "median_distance_km": 459.5
+    },
+    {
+      "month": "2018-03",
+      "orders": 7026,
+      "late_orders": 1417,
+      "late_rate_pct": 20.17,
+      "median_slack_days": 19.0,
+      "median_transit_days": 11.0,
+      "median_distance_km": 445.4
+    },
+    {
+      "month": "2018-04",
+      "orders": 6871,
+      "late_orders": 369,
+      "late_rate_pct": 5.37,
+      "median_slack_days": 21.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 411.5
+    },
+    {
+      "month": "2018-05",
+      "orders": 6884,
+      "late_orders": 454,
+      "late_rate_pct": 6.6,
+      "median_slack_days": 19.0,
+      "median_transit_days": 6.0,
+      "median_distance_km": 393.1
+    },
+    {
+      "month": "2018-06",
+      "orders": 6011,
+      "late_orders": 79,
+      "late_rate_pct": 1.31,
+      "median_slack_days": 26.0,
+      "median_transit_days": 6.0,
+      "median_distance_km": 400.8
+    },
+    {
+      "month": "2018-07",
+      "orders": 5939,
+      "late_orders": 129,
+      "late_rate_pct": 2.17,
+      "median_slack_days": 18.0,
+      "median_transit_days": 5.0,
+      "median_distance_km": 433.5
+    },
+    {
+      "month": "2018-08",
+      "orders": 6655,
+      "late_orders": 359,
+      "late_rate_pct": 5.39,
+      "median_slack_days": 12.0,
+      "median_transit_days": 5.0,
+      "median_distance_km": 364.3
+    }
+  ],
+  "slack_profile": [
+    {
+      "bucket": "0-2d",
+      "orders": 646,
+      "late_orders": 304,
+      "late_rate_pct": 47.06
+    },
+    {
+      "bucket": "3-5d",
+      "orders": 1203,
+      "late_orders": 206,
+      "late_rate_pct": 17.12
+    },
+    {
+      "bucket": "6-8d",
+      "orders": 3857,
+      "late_orders": 355,
+      "late_rate_pct": 9.2
+    },
+    {
+      "bucket": "9-12d",
+      "orders": 7778,
+      "late_orders": 396,
+      "late_rate_pct": 5.09
+    },
+    {
+      "bucket": "13-16d",
+      "orders": 14136,
+      "late_orders": 981,
+      "late_rate_pct": 6.94
+    },
+    {
+      "bucket": "17-21d",
+      "orders": 24370,
+      "late_orders": 1734,
+      "late_rate_pct": 7.12
+    },
+    {
+      "bucket": "22-28d",
+      "orders": 27632,
+      "late_orders": 1618,
+      "late_rate_pct": 5.86
+    },
+    {
+      "bucket": "29-40d",
+      "orders": 14004,
+      "late_orders": 587,
+      "late_rate_pct": 4.19
+    },
+    {
+      "bucket": "41d+",
+      "orders": 2129,
+      "late_orders": 22,
+      "late_rate_pct": 1.03
+    }
+  ],
+  "distance_profile": [
+    {
+      "bucket": "0-100km",
+      "orders": 17753,
+      "late_orders": 651,
+      "late_rate_pct": 3.67,
+      "median_slack_days": 12.0
+    },
+    {
+      "bucket": "100-300km",
+      "orders": 13283,
+      "late_orders": 641,
+      "late_rate_pct": 4.83,
+      "median_slack_days": 18.0
+    },
+    {
+      "bucket": "300-600km",
+      "orders": 31432,
+      "late_orders": 2067,
+      "late_rate_pct": 6.58,
+      "median_slack_days": 21.0
+    },
+    {
+      "bucket": "600-1000km",
+      "orders": 18004,
+      "late_orders": 1262,
+      "late_rate_pct": 7.01,
+      "median_slack_days": 23.0
+    },
+    {
+      "bucket": "1000-1500km",
+      "orders": 6541,
+      "late_orders": 566,
+      "late_rate_pct": 8.65,
+      "median_slack_days": 27.0
+    },
+    {
+      "bucket": "1500-2500km",
+      "orders": 7884,
+      "late_orders": 930,
+      "late_rate_pct": 11.8,
+      "median_slack_days": 29.0
+    },
+    {
+      "bucket": "2500km+",
+      "orders": 858,
+      "late_orders": 86,
+      "late_rate_pct": 10.02,
+      "median_slack_days": 34.0
+    }
+  ],
+  "multi_seller_profile": [
+    {
+      "segment": "Single seller",
+      "orders": 94517,
+      "late_orders": 6190,
+      "late_rate_pct": 6.55,
+      "avg_items": 1.12,
+      "median_handling_lag_h": 43.7
+    },
+    {
+      "segment": "Multi-seller (2+)",
+      "orders": 1238,
+      "late_orders": 13,
+      "late_rate_pct": 1.05,
+      "avg_items": 2.42,
+      "median_handling_lag_h": 30.1
+    }
+  ],
+  "shipping_scope_profile": [
+    {
+      "scope": "Intra-state",
+      "orders": 34390,
+      "late_orders": 1342,
+      "late_rate_pct": 3.9,
+      "median_transit_days": 4.0,
+      "median_slack_days": 15.0
+    },
+    {
+      "scope": "Inter-state",
+      "orders": 61365,
+      "late_orders": 4861,
+      "late_rate_pct": 7.92,
+      "median_transit_days": 9.0,
+      "median_slack_days": 23.0
+    }
+  ],
+  "handoff_dow_profile": [
+    {
+      "day": "Mon",
+      "orders": 19495,
+      "late_rate_pct": 5.91
+    },
+    {
+      "day": "Tue",
+      "orders": 21389,
+      "late_rate_pct": 6.54
+    },
+    {
+      "day": "Wed",
+      "orders": 19429,
+      "late_rate_pct": 6.54
+    },
+    {
+      "day": "Thu",
+      "orders": 16839,
+      "late_rate_pct": 6.63
+    },
+    {
+      "day": "Fri",
+      "orders": 16817,
+      "late_rate_pct": 6.53
+    },
+    {
+      "day": "Sat",
+      "orders": 1751,
+      "late_rate_pct": 9.42
+    },
+    {
+      "day": "Sun",
+      "orders": 35,
+      "late_rate_pct": 2.86
+    }
+  ],
+  "top_routes": [
+    {
+      "route": "SE->SE",
+      "orders": 55878,
+      "late_orders": 3332,
+      "late_rate_pct": 5.96,
+      "median_slack_days": 18.0,
+      "median_transit_days": 5.0,
+      "median_distance_km": 289.3
+    },
+    {
+      "route": "SE->S",
+      "orders": 10412,
+      "late_orders": 662,
+      "late_rate_pct": 6.36,
+      "median_slack_days": 24.0,
+      "median_transit_days": 9.0,
+      "median_distance_km": 717.7
+    },
+    {
+      "route": "S->SE",
+      "orders": 8124,
+      "late_orders": 346,
+      "late_rate_pct": 4.26,
+      "median_slack_days": 24.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 667.2
+    },
+    {
+      "route": "SE->NE",
+      "orders": 7539,
+      "late_orders": 975,
+      "late_rate_pct": 12.93,
+      "median_slack_days": 28.0,
+      "median_transit_days": 14.0,
+      "median_distance_km": 1885.0
+    },
+    {
+      "route": "SE->CW",
+      "orders": 4634,
+      "late_orders": 326,
+      "late_rate_pct": 7.03,
+      "median_slack_days": 23.0,
+      "median_transit_days": 10.0,
+      "median_distance_km": 849.1
+    },
+    {
+      "route": "S->S",
+      "orders": 3038,
+      "late_orders": 100,
+      "late_rate_pct": 3.29,
+      "median_slack_days": 20.0,
+      "median_transit_days": 6.0,
+      "median_distance_km": 354.5
+    },
+    {
+      "route": "SE->N",
+      "orders": 1498,
+      "late_orders": 136,
+      "late_rate_pct": 9.08,
+      "median_slack_days": 34.0,
+      "median_transit_days": 16.0,
+      "median_distance_km": 2370.8
+    },
+    {
+      "route": "CW->SE",
+      "orders": 887,
+      "late_orders": 26,
+      "late_rate_pct": 2.93,
+      "median_slack_days": 23.0,
+      "median_transit_days": 7.0,
+      "median_distance_km": 859.5
+    },
+    {
+      "route": "S->NE",
+      "orders": 835,
+      "late_orders": 107,
+      "late_rate_pct": 12.81,
+      "median_slack_days": 29.0,
+      "median_transit_days": 15.0,
+      "median_distance_km": 2440.7
+    },
+    {
+      "route": "NE->SE",
+      "orders": 783,
+      "late_orders": 53,
+      "late_rate_pct": 6.77,
+      "median_slack_days": 24.0,
+      "median_transit_days": 8.0,
+      "median_distance_km": 1866.6
+    },
+    {
+      "route": "S->CW",
+      "orders": 635,
+      "late_orders": 20,
+      "late_rate_pct": 3.15,
+      "median_slack_days": 27.0,
+      "median_transit_days": 11.0,
+      "median_distance_km": 1087.5
+    },
+    {
+      "route": "NE->NE",
+      "orders": 430,
+      "late_orders": 40,
+      "late_rate_pct": 9.3,
+      "median_slack_days": 22.0,
+      "median_transit_days": 8.0,
+      "median_distance_km": 596.9
+    },
+    {
+      "route": "CW->CW",
+      "orders": 207,
+      "late_orders": 4,
+      "late_rate_pct": 1.93,
+      "median_slack_days": 18.0,
+      "median_transit_days": 6.0,
+      "median_distance_km": 175.7
+    },
+    {
+      "route": "S->N",
+      "orders": 199,
+      "late_orders": 11,
+      "late_rate_pct": 5.53,
+      "median_slack_days": 37.0,
+      "median_transit_days": 17.0,
+      "median_distance_km": 2610.7
+    },
+    {
+      "route": "CW->NE",
+      "orders": 170,
+      "late_orders": 20,
+      "late_rate_pct": 11.76,
+      "median_slack_days": 27.0,
+      "median_transit_days": 14.0,
+      "median_distance_km": 1539.4
+    }
+  ],
+  "top_customer_states": [
+    {
+      "state": "SP",
+      "orders": 40159,
+      "late_rate_pct": 3.94,
+      "median_transit_days": 4.0
+    },
+    {
+      "state": "RJ",
+      "orders": 12260,
+      "late_rate_pct": 11.92,
+      "median_transit_days": 8.0
+    },
+    {
+      "state": "MG",
+      "orders": 11290,
+      "late_rate_pct": 4.46,
+      "median_transit_days": 7.0
+    },
+    {
+      "state": "RS",
+      "orders": 5295,
+      "late_rate_pct": 5.93,
+      "median_transit_days": 10.0
+    },
+    {
+      "state": "PR",
+      "orders": 4892,
+      "late_rate_pct": 3.84,
+      "median_transit_days": 7.0
+    },
+    {
+      "state": "SC",
+      "orders": 3523,
+      "late_rate_pct": 8.12,
+      "median_transit_days": 10.0
+    },
+    {
+      "state": "BA",
+      "orders": 3234,
+      "late_rate_pct": 12.12,
+      "median_transit_days": 14.0
+    },
+    {
+      "state": "DF",
+      "orders": 2073,
+      "late_rate_pct": 5.55,
+      "median_transit_days": 8.0
+    },
+    {
+      "state": "ES",
+      "orders": 1981,
+      "late_rate_pct": 10.65,
+      "median_transit_days": 10.0
+    },
+    {
+      "state": "GO",
+      "orders": 1947,
+      "late_rate_pct": 6.47,
+      "median_transit_days": 11.0
+    }
+  ],
+  "feature_quantiles": [
+    {
+      "feature": "slack_days",
+      "missing_pct": 0.0,
+      "p05": 8.0,
+      "p25": 15.0,
+      "median": 21.0,
+      "p75": 26.0,
+      "p95": 35.0
+    },
+    {
+      "feature": "promised_total_days",
+      "missing_pct": 0.0,
+      "p05": 11.0,
+      "p25": 19.0,
+      "median": 24.0,
+      "p75": 29.0,
+      "p95": 39.0
+    },
+    {
+      "feature": "transit_days",
+      "missing_pct": 0.0,
+      "p05": 1.0,
+      "p25": 4.0,
+      "median": 7.0,
+      "p75": 12.0,
+      "p95": 24.0
+    },
+    {
+      "feature": "approval_lag_hours",
+      "missing_pct": 0.01,
+      "p05": 0.14,
+      "p25": 0.22,
+      "median": 0.34,
+      "p75": 14.53,
+      "p95": 48.29
+    },
+    {
+      "feature": "handling_lag_hours",
+      "missing_pct": 0.01,
+      "p05": 6.11,
+      "p25": 21.02,
+      "median": 43.49,
+      "p75": 85.15,
+      "p95": 189.97
+    },
+    {
+      "feature": "shipping_limit_slack_hours",
+      "missing_pct": 0.0,
+      "p05": -17.68,
+      "p25": 38.23,
+      "median": 77.7,
+      "p75": 125.14,
+      "p95": 182.4
+    },
+    {
+      "feature": "primary_haversine_km",
+      "missing_pct": 0.0,
+      "p05": 16.59,
+      "p25": 188.56,
+      "median": 435.38,
+      "p75": 800.19,
+      "p95": 2094.7
+    },
+    {
+      "feature": "total_weight_g",
+      "missing_pct": 0.0,
+      "p05": 147.0,
+      "p25": 300.0,
+      "median": 750.0,
+      "p75": 2050.0,
+      "p95": 10500.0
+    },
+    {
+      "feature": "total_volume_cm3",
+      "missing_pct": 0.0,
+      "p05": 816.0,
+      "p25": 2964.0,
+      "median": 7225.0,
+      "p75": 19866.0,
+      "p95": 64000.0
+    },
+    {
+      "feature": "total_price",
+      "missing_pct": 0.0,
+      "p05": 19.0,
+      "p25": 45.9,
+      "median": 86.0,
+      "p75": 149.9,
+      "p95": 399.0
+    },
+    {
+      "feature": "total_freight",
+      "missing_pct": 0.0,
+      "p05": 7.88,
+      "p25": 13.85,
+      "median": 17.16,
+      "p75": 23.99,
+      "p95": 54.72
+    },
+    {
+      "feature": "item_count",
+      "missing_pct": 0.0,
+      "p05": 1.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "p95": 2.0
+    },
+    {
+      "feature": "unique_seller_count",
+      "missing_pct": 0.0,
+      "p05": 1.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "p95": 1.0
+    }
+  ]
+}
