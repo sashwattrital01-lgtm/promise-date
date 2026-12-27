@@ -74,3 +74,7 @@ The design is approved. The analytical branch owns the next entry.
   - `uv run --locked ruff check .` → **All checks passed!** (exit 0).
   - `uv run --locked ruff format --check .` → **18 files already formatted** (exit 0).
 - **Limitations:** 2018 Brazil strike prevalence shifts (`val` `8.05%` vs `test` `3.05%`; predicted mean `6.76%` vs `3.05%` observed — live deployment needs rolling base-rate recalibration), val-fit calibrators overshot test (`0.0338`–`0.0354` Brier), no carrier/weather/hub scan features, illustrative `35%` intervention effectiveness assumption, 1,183 unresolved handed-off orders excluded and reported separately, non-commercial `CC BY-NC-SA 4.0` historical snapshot. See [docs/methods.md](docs/methods.md).
+
+## Service integration
+
+Verified f71f4ce with the FastAPI service on 27 December 2026. The  Python tests passed, including evidence checks against the installed engine. The service normalizes query inputs and tags each response with an identifier derived from the inputs and the result. CSV and PDF export routes share the same identifier. Run uv run --locked python -m pytest -q to verify the integration.
